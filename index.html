@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Mortgage Calculator – Estimate Your Monthly Payment</title>
+<meta name="description" content="Calculate your monthly mortgage payment with our free mortgage calculator. Estimate principal, interest, total loan cost, and compare 15-year and 30-year mortgage terms.">
+<meta name="theme-color" content="#1D4232">
+<meta property="og:title" content="Free Mortgage Calculator – Estimate Your Monthly Payment">
+<meta property="og:description" content="Calculate your monthly mortgage payment with our free mortgage calculator. Estimate principal, interest, total loan cost, and compare 15-year and 30-year mortgage terms.">
+<meta property="og:type" content="website">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is monthly mortgage payment calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a fixed-rate mortgage, the monthly payment comes from the standard amortization formula: M = P × [r(1 + r)^n] ÷ [(1 + r)^n − 1], where P is the loan amount, r is the monthly interest rate, and n is the total number of payments. Each payment first covers the interest accrued that month; whatever remains pays down your principal. Early in the loan almost all of the payment is interest, and near the end almost all of it is principal. This calculator uses that exact formula — at a 0% interest rate it simply divides the loan amount by the number of payments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is included in a mortgage payment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A full monthly mortgage payment usually bundles four costs, often abbreviated PITI: principal, interest, property taxes, and insurance. This calculator covers principal and interest only — the part determined by your loan amount, interest rate, and loan term. It intentionally leaves out property taxes, homeowners insurance, PMI, and HOA fees, because those vary by location and lender rather than by your loan terms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a 15-year and a 30-year mortgage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The term you pick trades monthly cost against total cost. On a $280,000 loan at 6.5%: a 30-year mortgage costs about $1,769.79 per month with roughly $357,124.57 in total interest; a 15-year mortgage costs about $2,439.10 per month with roughly $159,038.11 in total interest. The 15-year payment is higher, but you own the home outright twice as fast and save nearly $198,000 in interest. The 30-year payment is easier to carry month to month, which is why most U.S. buyers choose it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator include property taxes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This calculator estimates principal and interest only, so the numbers stay purely about the loan. Property taxes depend on the home's assessed value and local tax rates, homeowners insurance depends on the property and coverage, PMI typically applies when a down payment is under 20%, and HOA fees vary by community. Add estimates for these costs on top of the result to approximate your full monthly housing payment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does interest rate affect monthly payments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The interest rate is the single most powerful input. On a $280,000 30-year loan, the monthly payment is about $1,678.74 at 6.0%, $1,769.79 at 6.5%, and $1,862.85 at 7.0% — roughly $92 more per month for each half-point, and about $66,000 more in total interest from 6.0% to 7.0%. That is why comparing offers from multiple lenders before locking a rate can be worth more than any other single decision in the loan."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #F3F6F1;
+  --panel: #1D4232;
+  --panel-ink: #F5F1E6;
+  --panel-ink-soft: #C6D4C1;
+  --ink: #1A3A2C;
+  --ink-soft: #55685A;
+  --line: #CFD9CD;
+  --accent: #2E6B4A;
+  --error: #A62B21;
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { width: min(100% - 2.5rem, 1080px); margin-inline: auto; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+
+/* ---------- header ---------- */
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  padding: 1.15rem 0 1.05rem;
+}
+
+.site-name {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+.site-name:hover { color: var(--accent); }
+
+.site-nav { display: flex; gap: 1.4rem; }
+.site-nav a { font-size: .92rem; font-weight: 500; text-decoration: none; }
+.site-nav a:hover { text-decoration: underline; color: var(--accent); }
+
+/* ---------- sections ---------- */
+
+.section { padding: clamp(2.6rem, 6vw, 4.6rem) 0; }
+.section + .section { border-top: 1px solid var(--line); }
+
+.section h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 .9rem;
+}
+
+.prose { max-width: 68ch; }
+.prose p { margin: 0 0 1.05rem; }
+
+/* ---------- calculator ---------- */
+
+.calc-intro h1 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.6vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -.01em;
+  margin: 0 0 .55rem;
+  max-width: 22ch;
+}
+
+.calc-intro p {
+  margin: 0 0 clamp(1.4rem, 3.5vw, 2.2rem);
+  color: var(--ink-soft);
+  max-width: 52ch;
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: start;
+}
+
+.calc-form { display: grid; gap: 1.5rem; padding-top: .35rem; }
+
+.field label {
+  display: block;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: .3rem;
+}
+
+.input-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: .45rem;
+  border-bottom: 2px solid var(--ink);
+  padding: .3rem .1rem .35rem;
+  transition: border-color .15s ease;
+}
+
+.input-wrap .affix {
+  font-weight: 600;
+  color: var(--ink-soft);
+  transition: color .15s ease;
+}
+
+.input-wrap input {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 1.18rem;
+  font-weight: 500;
+  font-feature-settings: "tnum";
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+}
+.input-wrap input:focus { outline: none; }
+.input-wrap input::placeholder { color: #93A292; }
+
+.input-wrap:focus-within { border-bottom-color: var(--accent); }
+.input-wrap:focus-within .affix { color: var(--accent); }
+
+.field .error {
+  display: none;
+  margin: .4rem 0 0;
+  font-size: .84rem;
+  color: var(--error);
+}
+.field.invalid .error { display: block; }
+.field.invalid .input-wrap { border-bottom-color: var(--error); }
+.field.invalid .input-wrap .affix { color: var(--error); }
+
+/* loan term segmented control */
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 2px solid var(--ink);
+}
+
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segmented label {
+  display: block;
+  text-align: center;
+  padding: .55rem .25rem;
+  font-weight: 600;
+  font-size: 1rem;
+  font-feature-settings: "tnum";
+  cursor: pointer;
+  border-right: 1px solid var(--line);
+  transition: background-color .15s ease, color .15s ease;
+}
+.segmented label:last-of-type { border-right: 0; }
+.segmented label small { font-weight: 500; font-size: .84em; }
+
+.segmented input:checked + label {
+  background: var(--panel);
+  color: var(--panel-ink);
+}
+
+.segmented input:focus-visible + label {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}
+
+/* result panel */
+
+.result-panel {
+  background: var(--panel);
+  color: var(--panel-ink);
+  padding: clamp(1.3rem, 3.2vw, 2.1rem) clamp(1.3rem, 3.2vw, 2.2rem);
+}
+
+.panel-label {
+  margin: 0;
+  font-size: .92rem;
+  font-weight: 500;
+  color: var(--panel-ink-soft);
+}
+
+.big-number {
+  font-family: var(--serif);
+  font-size: clamp(2.35rem, 5.6vw, 3.5rem);
+  font-weight: 600;
+  font-feature-settings: "tnum";
+  line-height: 1.05;
+  margin: .35rem 0 1.4rem;
+}
+.big-number .per {
+  font-family: var(--sans);
+  font-size: .32em;
+  font-weight: 500;
+  color: var(--panel-ink-soft);
+  margin-left: .35em;
+}
+
+.panel-split { border: 0; border-top: 1px solid rgba(245, 241, 230, .3); margin: 0 0 1.05rem; }
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: .42rem 0;
+  font-size: .98rem;
+}
+.result-row span:first-child { color: var(--panel-ink-soft); }
+.result-row span:last-child { font-weight: 600; font-feature-settings: "tnum"; }
+
+.panel-note {
+  display: none;
+  margin: 1.1rem 0 0;
+  font-size: .88rem;
+  color: var(--panel-ink-soft);
+}
+.result-panel.stale .panel-note { display: block; }
+.result-panel.stale .big-number,
+.result-panel.stale .result-row { opacity: .35; }
+
+/* ---------- disclaimer ---------- */
+
+.disclaimer {
+  border-left: 4px solid var(--ink);
+  background: #E9EEE7;
+  padding: 1rem 1.25rem;
+  margin: 1.6rem 0 0;
+  font-size: .92rem;
+  color: var(--ink);
+}
+.disclaimer strong { font-weight: 600; }
+
+/* ---------- how the math works ---------- */
+
+.formula-list { margin: 0; padding: 0; list-style: none; max-width: 68ch; }
+.formula-list li {
+  padding: .8rem 0;
+  border-top: 1px solid var(--line);
+  font-size: .97rem;
+}
+.formula-list li:first-child { border-top: 0; padding-top: .1rem; }
+.formula-list var {
+  font-style: italic;
+  font-family: var(--serif);
+  font-size: 1.06em;
+}
+
+/* ---------- faq ---------- */
+
+.faq-list { max-width: 72ch; }
+
+.faq-list details { border-top: 1px solid var(--line); }
+.faq-list details:last-child { border-bottom: 1px solid var(--line); }
+
+.faq-list summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.05rem .15rem;
+  font-weight: 600;
+  font-size: 1.02rem;
+  cursor: pointer;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+  content: "+";
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--accent);
+  flex: none;
+}
+.faq-list details[open] summary::after { content: "−"; }
+
+.faq-list details p {
+  margin: 0;
+  padding: 0 .15rem 1.25rem;
+  max-width: 64ch;
+  color: var(--ink);
+}
+.faq-list details p a { color: var(--accent); }
+
+/* ---------- ad slots (hidden until filled) ---------- */
+
+.ad-slot:empty { display: none; }
+.ad-slot { margin: 1.8rem 0 0; }
+
+/* ---------- footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.6rem 0 2.2rem;
+  font-size: .88rem;
+  color: var(--ink-soft);
+}
+.site-footer p { margin: 0 0 .4rem; }
+.site-footer a { color: var(--ink-soft); }
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 880px) {
+  .calc-grid { grid-template-columns: 1fr; }
+  .calc-form { gap: 1.2rem; }
+}
+
+@media (max-width: 480px) {
+  .segmented label { font-size: .92rem; padding: .55rem .1rem; }
+  .site-nav { gap: 1.05rem; }
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .input-wrap, .input-wrap .affix, .segmented label { transition: none; }
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<header class="site-header wrap">
+  <a class="site-name" href="#top">Simple Mortgage Calculator</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#calculator">Calculator</a>
+    <a href="#faq">FAQ</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="section" id="calculator">
+    <div class="wrap">
+      <div class="calc-intro">
+        <h1>Free Mortgage Calculator</h1>
+        <p>Estimate your monthly principal and interest payment before you talk to a lender. Change any number and the results update instantly.</p>
+      </div>
+
+      <div class="calc-grid">
+        <form class="calc-form" novalidate aria-label="Mortgage calculator inputs">
+          <div class="field" id="field-home-price">
+            <label for="home-price">Home Price</label>
+            <div class="input-wrap">
+              <span class="affix" aria-hidden="true">$</span>
+              <input id="home-price" name="homePrice" type="text" inputmode="decimal"
+                     autocomplete="off" spellcheck="false" value="350,000">
+            </div>
+            <p class="error" aria-live="polite"></p>
+          </div>
+
+          <div class="field" id="field-down-payment">
+            <label for="down-payment">Down Payment</label>
+            <div class="input-wrap">
+              <span class="affix" aria-hidden="true">$</span>
+              <input id="down-payment" name="downPayment" type="text" inputmode="decimal"
+                     autocomplete="off" spellcheck="false" value="70,000">
+            </div>
+            <p class="error" aria-live="polite"></p>
+          </div>
+
+          <div class="field" id="field-interest-rate">
+            <label for="interest-rate">Interest Rate</label>
+            <div class="input-wrap">
+              <input id="interest-rate" name="interestRate" type="text" inputmode="decimal"
+                     autocomplete="off" spellcheck="false" value="6.5">
+              <span class="affix" aria-hidden="true">%</span>
+            </div>
+            <p class="error" aria-live="polite"></p>
+          </div>
+
+          <fieldset class="field" id="field-loan-term" style="border:0;padding:0;margin:0">
+            <label id="loan-term-label">Loan Term</label>
+            <div class="segmented" role="radiogroup" aria-labelledby="loan-term-label">
+              <input type="radio" id="term-10" name="term" value="10">
+              <label for="term-10">10<small> yrs</small></label>
+              <input type="radio" id="term-15" name="term" value="15">
+              <label for="term-15">15<small> yrs</small></label>
+              <input type="radio" id="term-20" name="term" value="20">
+              <label for="term-20">20<small> yrs</small></label>
+              <input type="radio" id="term-30" name="term" value="30" checked>
+              <label for="term-30">30<small> yrs</small></label>
+            </div>
+          </fieldset>
+        </form>
+
+        <div class="result-panel" id="result-panel" aria-live="polite">
+          <p class="panel-label">Monthly Principal &amp; Interest</p>
+          <p class="big-number">
+            <span id="result-monthly">$0.00</span><span class="per">/ mo</span>
+          </p>
+          <hr class="panel-split">
+          <div class="result-row"><span>Total Loan Amount</span><span id="result-loan">$0.00</span></div>
+          <div class="result-row"><span>Total Interest</span><span id="result-interest">$0.00</span></div>
+          <div class="result-row"><span>Total Payments</span><span id="result-total">$0.00</span></div>
+          <p class="panel-note" id="panel-note">Enter valid numbers to update these results.</p>
+        </div>
+      </div>
+
+      <!-- AdSense slot 1: below the calculator results.
+           Paste your ad unit code inside this div once AdSense is approved. -->
+      <div class="ad-slot" id="ad-slot-1"></div>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works">
+    <div class="wrap">
+      <h2>How the math works</h2>
+      <p class="prose">This calculator uses the standard amortization formula for a fixed-rate mortgage — the same math lenders use, not a rough average. It solves for the one payment that pays off the loan exactly over the term you choose:</p>
+      <ul class="formula-list">
+        <li><strong>Loan amount</strong> = home price − down payment. This is the principal you borrow.</li>
+        <li><strong>Monthly rate</strong> = annual interest rate ÷ 12.</li>
+        <li><strong>Number of payments</strong> = loan term in years × 12.</li>
+        <li><strong>Monthly payment</strong> <var>M</var> = <var>P</var> × <var>r</var>(1 + <var>r</var>)<sup><var>n</var></sup> ÷ [(1 + <var>r</var>)<sup><var>n</var></sup> − 1], where <var>P</var> is the loan amount, <var>r</var> is the monthly rate, and <var>n</var> is the number of payments. At a 0% interest rate, the payment is simply <var>P</var> ÷ <var>n</var>.</li>
+        <li><strong>Total payments</strong> = monthly payment × number of payments. <strong>Total interest</strong> = total payments − loan amount.</li>
+      </ul>
+      <div class="disclaimer">
+        <strong>Disclaimer:</strong> This calculator provides an estimate of your monthly mortgage principal and interest payments only. It does not include property taxes, homeowners insurance, PMI (Private Mortgage Insurance), or HOA fees. Your actual monthly housing costs may be higher. This calculator is for informational purposes only and does not constitute financial advice.
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guide">
+    <div class="wrap prose">
+      <h2>Understanding your monthly mortgage payment</h2>
+      <p>A mortgage calculator turns four numbers — home price, down payment, interest rate, and loan term — into the one number every buyer cares about: the monthly mortgage payment. This calculator estimates the principal and interest portion of that payment using the standard fixed-rate amortization formula that lenders use for conventional mortgages in the United States.</p>
+      <p>Your loan amount is the home price minus your down payment. The annual interest rate is converted to a monthly rate, and the loan term is multiplied by 12 to get the total number of payments. Each month, part of your payment covers the interest that accrued, and the rest pays down the principal balance. As the balance shrinks, the interest share of each payment shrinks too, and more of every payment goes toward principal.</p>
+
+      <h2>Choosing a loan term: 15 years or 30 years</h2>
+      <p>The loan term you choose shapes both your monthly mortgage payment and the total cost of the loan. On a $280,000 loan at a 6.5% interest rate, a 30-year term costs about $1,769.79 per month and roughly $357,124.57 in total interest. The same loan on a 15-year term costs about $2,439.10 per month — $669.31 more — but only about $159,038.11 in total interest, saving close to $198,000 over the life of the loan.</p>
+      <p>The 30-year mortgage is the most common choice in the United States because the lower payment leaves room in a monthly budget for taxes, insurance, and everyday living. A 15-year mortgage costs more each month but builds equity faster and dramatically cuts the interest you pay. Run both terms through the calculator above and compare the monthly payment against what your budget can comfortably carry.</p>
+
+      <h2>Why the interest rate matters</h2>
+      <p>Even a small change in your interest rate moves your monthly mortgage payment by a surprising amount. On that same $280,000 30-year loan, a rate of 6.0% gives a payment of about $1,678.74. At 6.5%, it rises to $1,769.79. At 7.0%, it reaches $1,862.85 — nearly $185 more per month than at 6.0%, or about $66,000 more in total interest over 30 years.</p>
+      <p>Because rates change with the market and with your credit profile, it pays to shop around with several lenders before locking a rate. Run each offer through the calculator and compare both the monthly payment and the total interest.</p>
+
+      <h2>What this estimate leaves out</h2>
+      <p>This mortgage calculator estimates principal and interest only, because those two pieces depend only on the numbers you control here. A full monthly housing payment usually adds property taxes, homeowners insurance, and — if your down payment is under 20% — private mortgage insurance (PMI), plus HOA dues in some communities. Lenders call the complete package PITI. Property taxes alone can add hundreds of dollars per month depending on where you buy. Use this calculator to understand the loan itself, then add local estimates for taxes and insurance to see your true monthly housing cost.</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <details>
+          <summary>How is monthly mortgage payment calculated?</summary>
+          <p>For a fixed-rate mortgage, the monthly payment comes from the standard amortization formula: <var>M</var> = <var>P</var> × [<var>r</var>(1 + <var>r</var>)<sup><var>n</var></sup>] ÷ [(1 + <var>r</var>)<sup><var>n</var></sup> − 1], where <var>P</var> is the loan amount, <var>r</var> is the monthly interest rate, and <var>n</var> is the total number of payments. Each payment first covers the interest accrued that month; whatever remains pays down your principal. Early in the loan almost all of the payment is interest, and near the end almost all of it is principal. This calculator uses that exact formula — at a 0% interest rate it simply divides the loan amount by the number of payments.</p>
+        </details>
+        <details>
+          <summary>What is included in a mortgage payment?</summary>
+          <p>A full monthly mortgage payment usually bundles four costs, often abbreviated PITI: principal, interest, property taxes, and insurance. This calculator covers principal and interest only — the part determined by your loan amount, interest rate, and loan term. It intentionally leaves out property taxes, homeowners insurance, PMI, and HOA fees, because those vary by location and lender rather than by your loan terms.</p>
+        </details>
+        <details>
+          <summary>What is the difference between a 15-year and a 30-year mortgage?</summary>
+          <p>The term you pick trades monthly cost against total cost. On a $280,000 loan at 6.5%: a 30-year mortgage costs about $1,769.79 per month with roughly $357,124.57 in total interest; a 15-year mortgage costs about $2,439.10 per month with roughly $159,038.11 in total interest. The 15-year payment is higher, but you own the home outright twice as fast and save nearly $198,000 in interest. The 30-year payment is easier to carry month to month, which is why most U.S. buyers choose it.</p>
+        </details>
+        <details>
+          <summary>Does this calculator include property taxes?</summary>
+          <p>No. This calculator estimates principal and interest only, so the numbers stay purely about the loan. Property taxes depend on the home's assessed value and local tax rates, homeowners insurance depends on the property and coverage, PMI typically applies when a down payment is under 20%, and HOA fees vary by community. Add estimates for these costs on top of the result to approximate your full monthly housing payment.</p>
+        </details>
+        <details>
+          <summary>How does interest rate affect monthly payments?</summary>
+          <p>The interest rate is the single most powerful input. On a $280,000 30-year loan, the monthly payment is about $1,678.74 at 6.0%, $1,769.79 at 6.5%, and $1,862.85 at 7.0% — roughly $92 more per month for each half-point, and about $66,000 more in total interest from 6.0% to 7.0%. That is why comparing offers from multiple lenders before locking a rate can be worth more than any other single decision in the loan.</p>
+        </details>
+      </div>
+
+      <!-- AdSense slot 2: below the FAQ.
+           Paste your ad unit code inside this div once AdSense is approved. -->
+      <div class="ad-slot" id="ad-slot-2"></div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap prose">
+      <h2>About Simple Mortgage Calculator</h2>
+      <p>Simple Mortgage Calculator is a free, independent tool for home buyers in the United States. There is nothing to sign up for and nothing to buy: enter your home price, down payment, interest rate, and loan term, and the calculator does the math with the same fixed-rate amortization formula lenders use.</p>
+      <p>We built it because most mortgage calculators bury a simple question — what will I pay each month? — under ads, sign-up walls, and lead forms. This page keeps the tool front and center, shows the math it uses, and states clearly what it leaves out. Results are estimates for planning only; talk to a lender for exact figures.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Simple Mortgage Calculator. Estimates principal and interest only — not financial advice.</p>
+    <p><a href="#calculator">Calculator</a> · <a href="#faq">FAQ</a> · <a href="#about">About</a></p>
+  </div>
+</footer>
+
+<script>
+/*CALC-START*/
+// Standard fixed-rate amortization (equal monthly payments of principal + interest).
+function calculateLoan(principal, annualRatePct, years) {
+  const n = years * 12;               // total number of payments
+  const r = annualRatePct / 100 / 12; // monthly interest rate
+  let monthlyPayment;
+  if (r === 0) {
+    monthlyPayment = principal / n;
+  } else {
+    const pow = Math.pow(1 + r, n);
+    monthlyPayment = principal * r * pow / (pow - 1);
+  }
+  const totalPayments = monthlyPayment * n;
+  return {
+    monthlyPayment: monthlyPayment,
+    totalLoanAmount: principal,
+    totalInterest: totalPayments - principal,
+    totalPayments: totalPayments
+  };
+}
+/*CALC-END*/
+
+(function () {
+  var fmtUSD = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+  var inputs = {
+    homePrice: document.getElementById("home-price"),
+    downPayment: document.getElementById("down-payment"),
+    interestRate: document.getElementById("interest-rate")
+  };
+  var fields = {
+    homePrice: document.getElementById("field-home-price"),
+    downPayment: document.getElementById("field-down-payment"),
+    interestRate: document.getElementById("field-interest-rate")
+  };
+  var results = {
+    monthly: document.getElementById("result-monthly"),
+    loan: document.getElementById("result-loan"),
+    interest: document.getElementById("result-interest"),
+    total: document.getElementById("result-total"),
+    panel: document.getElementById("result-panel"),
+    note: document.getElementById("panel-note")
+  };
+
+  function parseNum(el) {
+    var raw = String(el.value).replace(/,/g, "").trim();
+    if (raw === "") return null;
+    var n = parseFloat(raw);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function setError(key, message) {
+    fields[key].classList.add("invalid");
+    var p = fields[key].querySelector(".error");
+    if (p) p.textContent = message;
+  }
+
+  function clearError(key) {
+    fields[key].classList.remove("invalid");
+    var p = fields[key].querySelector(".error");
+    if (p) p.textContent = "";
+  }
+
+  function getTerm() {
+    var checked = document.querySelector('input[name="term"]:checked');
+    return checked ? parseInt(checked.value, 10) : 30;
+  }
+
+  function render(res) {
+    results.monthly.textContent = fmtUSD.format(res.monthlyPayment);
+    results.loan.textContent = fmtUSD.format(res.totalLoanAmount);
+    results.interest.textContent = fmtUSD.format(res.totalInterest);
+    results.total.textContent = fmtUSD.format(res.totalPayments);
+    results.panel.classList.remove("stale");
+    results.note.textContent = "Enter valid numbers to update these results.";
+  }
+
+  function update() {
+    var homePrice = parseNum(inputs.homePrice);
+    var downPayment = parseNum(inputs.downPayment);
+    var rate = parseNum(inputs.interestRate);
+    var valid = true;
+
+    ["homePrice", "downPayment", "interestRate"].forEach(clearError);
+
+    if (homePrice === null) { setError("homePrice", "Enter a valid number."); valid = false; }
+    else if (homePrice <= 0) { setError("homePrice", "Home price must be greater than $0."); valid = false; }
+
+    if (downPayment === null) { setError("downPayment", "Enter a valid number."); valid = false; }
+    else if (downPayment < 0) { setError("downPayment", "Down payment cannot be negative."); valid = false; }
+    else if (homePrice !== null && downPayment > homePrice) {
+      setError("downPayment", "Down payment cannot be greater than the home price."); valid = false;
+    }
+
+    if (rate === null) { setError("interestRate", "Enter a valid number."); valid = false; }
+    else if (rate < 0) { setError("interestRate", "Interest rate must be 0 or greater."); valid = false; }
+
+    if (!valid) {
+      results.panel.classList.add("stale");
+      return;
+    }
+
+    var res = calculateLoan(homePrice - downPayment, rate, getTerm());
+    if (!Number.isFinite(res.monthlyPayment)) {
+      results.panel.classList.add("stale");
+      results.note.textContent = "These numbers are too large to display. Try a smaller loan amount or rate.";
+      return;
+    }
+    render(res);
+  }
+
+  var form = document.querySelector(".calc-form");
+  if (form) form.addEventListener("submit", function (e) { e.preventDefault(); });
+
+  [inputs.homePrice, inputs.downPayment, inputs.interestRate].forEach(function (el) {
+    el.addEventListener("input", update);
+    el.addEventListener("change", update);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="term"]'), function (el) {
+    el.addEventListener("change", update);
+  });
+
+  update();
+})();
+</script>
+
+</body>
+</html>
