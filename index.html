@@ -13,9 +13,9 @@
   gtag('config', 'G-4QWP5TL91F');
 </script>
 
-<title>Free Mortgage Calculator – Estimate Your Monthly Payment</title>
+<title>Free Mortgage Calculator with Taxes and Insurance</title>
 <link rel="canonical" href="https://tomato-black.github.io/simple-mortgage-calculator/">
-<meta name="description" content="Calculate your monthly mortgage payment with our free mortgage calculator. Estimate principal, interest, total loan cost, and compare 15-year and 30-year mortgage terms.">
+<meta name="description" content="Free mortgage calculator with taxes and insurance. Estimate monthly principal, interest, tax, and insurance payments, plus 15- and 30-year loan costs.">
 <meta name="theme-color" content="#1D4232">
 <meta property="og:title" content="Free Mortgage Calculator – Estimate Your Monthly Payment">
 <meta property="og:description" content="Calculate your monthly mortgage payment with our free mortgage calculator. Estimate principal, interest, total loan cost, and compare 15-year and 30-year mortgage terms.">
@@ -55,7 +55,7 @@
       "name": "Does this calculator include property taxes?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. This calculator estimates principal and interest only, so the numbers stay purely about the loan. Property taxes depend on the home's assessed value and local tax rates, homeowners insurance depends on the property and coverage, PMI typically applies when a down payment is under 20%, and HOA fees vary by community. Add estimates for these costs on top of the result to approximate your full monthly housing payment."
+        "text": "By default, the core results estimate principal and interest only, so the numbers stay purely about the loan. Property taxes depend on the home's assessed value and local tax rates, homeowners insurance depends on the property and coverage, PMI typically applies when a down payment is under 20%, and HOA fees vary by community. You can enter your own annual property tax and homeowners insurance in the optional inputs to include them in the estimated monthly payment."
       }
     },
     {
@@ -64,6 +64,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "The interest rate is the single most powerful input. On a $280,000 30-year loan, the monthly payment is about $1,678.74 at 6.0%, $1,769.79 at 6.5%, and $1,862.85 at 7.0% — roughly $92 more per month for each half-point, and about $66,000 more in total interest from 6.0% to 7.0%. That is why comparing offers from multiple lenders before locking a rate can be worth more than any other single decision in the loan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator include taxes and insurance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The core results show principal and interest only, because those depend just on the numbers you enter here. You can expand \"Add taxes & insurance (optional)\" above the results and enter your own annual property tax and homeowners insurance amounts to see an estimated monthly payment that includes both. Actual amounts depend on your location and lender."
       }
     }
   ]
@@ -275,6 +283,24 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
   outline-offset: -4px;
 }
 
+/* optional taxes & insurance */
+
+.tax-ins summary {
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  padding: .35rem 0;
+}
+.tax-ins summary:hover { color: var(--accent); }
+.tax-ins[open] summary { margin-bottom: .9rem; }
+.tax-ins .field + .field { margin-top: 1.1rem; }
+.tax-ins .hint {
+  margin: .8rem 0 0;
+  font-size: .84rem;
+  color: var(--ink-soft);
+}
+
 /* result panel */
 
 .result-panel {
@@ -449,7 +475,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
     <div class="wrap">
       <div class="calc-intro">
         <h1>Free Mortgage Calculator</h1>
-        <p>Estimate your monthly principal and interest payment before you talk to a lender. Change any number and the results update instantly.</p>
+        <p>Estimate your monthly mortgage payment — principal and interest, or with taxes and insurance included — before you talk to a lender. Change any number and the results update instantly.</p>
       </div>
 
       <div class="calc-grid">
@@ -497,6 +523,29 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
               <label for="term-30">30<small> yrs</small></label>
             </div>
           </fieldset>
+
+          <details class="tax-ins" id="tax-ins">
+            <summary>Add taxes &amp; insurance (optional)</summary>
+            <div class="field" id="field-property-tax">
+              <label for="property-tax">Annual Property Tax</label>
+              <div class="input-wrap">
+                <span class="affix" aria-hidden="true">$</span>
+                <input id="property-tax" name="propertyTax" type="text" inputmode="decimal"
+                       autocomplete="off" spellcheck="false" placeholder="0">
+              </div>
+              <p class="error" aria-live="polite"></p>
+            </div>
+            <div class="field" id="field-home-insurance">
+              <label for="home-insurance">Annual Homeowners Insurance</label>
+              <div class="input-wrap">
+                <span class="affix" aria-hidden="true">$</span>
+                <input id="home-insurance" name="homeInsurance" type="text" inputmode="decimal"
+                       autocomplete="off" spellcheck="false" placeholder="0">
+              </div>
+              <p class="error" aria-live="polite"></p>
+            </div>
+            <p class="hint">Taxes and insurance are estimates you provide; actual amounts depend on your location and lender.</p>
+          </details>
         </form>
 
         <div class="result-panel" id="result-panel" aria-live="polite">
@@ -504,6 +553,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
           <p class="big-number">
             <span id="result-monthly">$0.00</span><span class="per">/ mo</span>
           </p>
+          <div class="result-row"><span>Estimated Monthly with Taxes &amp; Insurance</span><span id="result-monthly-ti">—</span></div>
           <hr class="panel-split">
           <div class="result-row"><span>Total Loan Amount</span><span id="result-loan">$0.00</span></div>
           <div class="result-row"><span>Total Interest</span><span id="result-interest">$0.00</span></div>
@@ -572,11 +622,15 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
         </details>
         <details>
           <summary>Does this calculator include property taxes?</summary>
-          <p>No. This calculator estimates principal and interest only, so the numbers stay purely about the loan. Property taxes depend on the home's assessed value and local tax rates, homeowners insurance depends on the property and coverage, PMI typically applies when a down payment is under 20%, and HOA fees vary by community. Add estimates for these costs on top of the result to approximate your full monthly housing payment.</p>
+          <p>By default, the core results estimate principal and interest only, so the numbers stay purely about the loan. Property taxes depend on the home's assessed value and local tax rates, homeowners insurance depends on the property and coverage, PMI typically applies when a down payment is under 20%, and HOA fees vary by community. You can enter your own annual property tax and homeowners insurance in the optional inputs to include them in the estimated monthly payment.</p>
         </details>
         <details>
           <summary>How does interest rate affect monthly payments?</summary>
           <p>The interest rate is the single most powerful input. On a $280,000 30-year loan, the monthly payment is about $1,678.74 at 6.0%, $1,769.79 at 6.5%, and $1,862.85 at 7.0% — roughly $92 more per month for each half-point, and about $66,000 more in total interest from 6.0% to 7.0%. That is why comparing offers from multiple lenders before locking a rate can be worth more than any other single decision in the loan.</p>
+        </details>
+        <details>
+          <summary>Does this calculator include taxes and insurance?</summary>
+          <p>The core results show principal and interest only, because those depend just on the numbers you enter here. You can expand "Add taxes &amp; insurance (optional)" above the results and enter your own annual property tax and homeowners insurance amounts to see an estimated monthly payment that includes both. Actual amounts depend on your location and lender.</p>
         </details>
       </div>
 
@@ -633,15 +687,20 @@ function calculateLoan(principal, annualRatePct, years) {
   var inputs = {
     homePrice: document.getElementById("home-price"),
     downPayment: document.getElementById("down-payment"),
-    interestRate: document.getElementById("interest-rate")
+    interestRate: document.getElementById("interest-rate"),
+    propertyTax: document.getElementById("property-tax"),
+    homeInsurance: document.getElementById("home-insurance")
   };
   var fields = {
     homePrice: document.getElementById("field-home-price"),
     downPayment: document.getElementById("field-down-payment"),
-    interestRate: document.getElementById("field-interest-rate")
+    interestRate: document.getElementById("field-interest-rate"),
+    propertyTax: document.getElementById("field-property-tax"),
+    homeInsurance: document.getElementById("field-home-insurance")
   };
   var results = {
     monthly: document.getElementById("result-monthly"),
+    monthlyTI: document.getElementById("result-monthly-ti"),
     loan: document.getElementById("result-loan"),
     interest: document.getElementById("result-interest"),
     total: document.getElementById("result-total"),
@@ -673,8 +732,11 @@ function calculateLoan(principal, annualRatePct, years) {
     return checked ? parseInt(checked.value, 10) : 30;
   }
 
-  function render(res) {
+  function render(res, monthlyWithTI) {
     results.monthly.textContent = fmtUSD.format(res.monthlyPayment);
+    results.monthlyTI.textContent = monthlyWithTI === null
+      ? "—"
+      : fmtUSD.format(monthlyWithTI) + " / mo";
     results.loan.textContent = fmtUSD.format(res.totalLoanAmount);
     results.interest.textContent = fmtUSD.format(res.totalInterest);
     results.total.textContent = fmtUSD.format(res.totalPayments);
@@ -686,9 +748,11 @@ function calculateLoan(principal, annualRatePct, years) {
     var homePrice = parseNum(inputs.homePrice);
     var downPayment = parseNum(inputs.downPayment);
     var rate = parseNum(inputs.interestRate);
+    var propertyTax = parseNum(inputs.propertyTax);
+    var homeInsurance = parseNum(inputs.homeInsurance);
     var valid = true;
 
-    ["homePrice", "downPayment", "interestRate"].forEach(clearError);
+    ["homePrice", "downPayment", "interestRate", "propertyTax", "homeInsurance"].forEach(clearError);
 
     if (homePrice === null) { setError("homePrice", "Enter a valid number."); valid = false; }
     else if (homePrice <= 0) { setError("homePrice", "Home price must be greater than $0."); valid = false; }
@@ -702,6 +766,9 @@ function calculateLoan(principal, annualRatePct, years) {
     if (rate === null) { setError("interestRate", "Enter a valid number."); valid = false; }
     else if (rate < 0) { setError("interestRate", "Interest rate must be 0 or greater."); valid = false; }
 
+    if (propertyTax !== null && propertyTax < 0) { setError("propertyTax", "Property tax cannot be negative."); valid = false; }
+    if (homeInsurance !== null && homeInsurance < 0) { setError("homeInsurance", "Homeowners insurance cannot be negative."); valid = false; }
+
     if (!valid) {
       results.panel.classList.add("stale");
       return;
@@ -713,13 +780,17 @@ function calculateLoan(principal, annualRatePct, years) {
       results.note.textContent = "These numbers are too large to display. Try a smaller loan amount or rate.";
       return;
     }
-    render(res);
+    var tiEmpty = propertyTax === null && homeInsurance === null;
+    var monthlyWithTI = tiEmpty
+      ? null
+      : res.monthlyPayment + ((propertyTax || 0) + (homeInsurance || 0)) / 12;
+    render(res, monthlyWithTI);
   }
 
   var form = document.querySelector(".calc-form");
   if (form) form.addEventListener("submit", function (e) { e.preventDefault(); });
 
-  [inputs.homePrice, inputs.downPayment, inputs.interestRate].forEach(function (el) {
+  [inputs.homePrice, inputs.downPayment, inputs.interestRate, inputs.propertyTax, inputs.homeInsurance].forEach(function (el) {
     el.addEventListener("input", update);
     el.addEventListener("change", update);
   });
