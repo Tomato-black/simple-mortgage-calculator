@@ -223,10 +223,23 @@ a:hover { color: var(--ink); }
 
 /* loan term segmented control */
 
+fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
+.field legend {
+  padding: 0;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  line-height: 1.4;
+  margin-bottom: .3rem;
+}
+
 .segmented {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border: 2px solid var(--ink);
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  overflow: hidden;
 }
 
 .segmented input {
@@ -238,6 +251,7 @@ a:hover { color: var(--ink); }
 .segmented label {
   display: block;
   text-align: center;
+  margin-bottom: 0;
   padding: .55rem .25rem;
   font-weight: 600;
   font-size: 1rem;
@@ -248,11 +262,13 @@ a:hover { color: var(--ink); }
 }
 .segmented label:last-of-type { border-right: 0; }
 .segmented label small { font-weight: 500; font-size: .84em; }
+.segmented label:hover { background: rgba(26, 58, 44, .06); }
 
 .segmented input:checked + label {
   background: var(--panel);
   color: var(--panel-ink);
 }
+.segmented input:checked + label:hover { background: var(--panel); }
 
 .segmented input:focus-visible + label {
   outline: 2px solid var(--accent);
@@ -468,9 +484,9 @@ a:hover { color: var(--ink); }
             <p class="error" aria-live="polite"></p>
           </div>
 
-          <fieldset class="field" id="field-loan-term" style="border:0;padding:0;margin:0">
-            <label id="loan-term-label">Loan Term</label>
-            <div class="segmented" role="radiogroup" aria-labelledby="loan-term-label">
+          <fieldset class="field" id="field-loan-term">
+            <legend>Loan Term</legend>
+            <div class="segmented">
               <input type="radio" id="term-10" name="term" value="10">
               <label for="term-10">10<small> yrs</small></label>
               <input type="radio" id="term-15" name="term" value="15">
